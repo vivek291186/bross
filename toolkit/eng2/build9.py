@@ -3,7 +3,8 @@ import bpy, sys, os, json, glob, math, re, random
 import numpy as np
 from mathutils import Vector, Matrix, Euler
 sys.path.insert(0, "/home/claude/eng2")
-import sets2, sets_diwali, sets_moon, sets_park, sets_beach, sets_jungle, sets_bathroom, sets_garden, sets_space, sets_sports, sets_rainy, sets_bedroom, sets_picnic, sets_grandma, sets_zoo, vfx
+import sets2, vfx, importlib
+for _m in sorted(glob.glob('/home/claude/eng2/sets_*.py')): importlib.import_module(os.path.basename(_m)[:-3])
 
 FPS = 24
 def _rss(tag): print("MEM", tag, int(open("/proc/self/statm").read().split()[1]) * 4 // 1024, "MB", flush=True)
@@ -409,7 +410,7 @@ def occluded(p, target, kids_present, me):
 BOUNDS = {"kitchen": (-3.9, 3.9, -4.5, 2.4), "bus": (-0.95, 0.95, -2.4, 5.2), "classroom": (-4.4, 4.4, -3.8, 3.9), "canteen": (-7.7, 7.7, -5.8, 3.1), "living": (-4.3, 4.3, -5.8, 2.4), "balcony": (-3.0, 3.0, -4.8, 1.45),
           "living_diwali": (-4.3, 4.3, -5.8, 2.4), "balcony_night": (-3.0, 3.0, -4.8, 1.45), "moon": (-4.5, 4.5, -5.0, 3.0), "park": (-8.0, 8.0, -5.5, 6.0), "beach": (-8.0, 8.0, -5.5, 5.2), "jungle": (-8.0, 8.0, -5.5, 3.6), "bathroom": (-3.3, 3.3, -5.2, 2.1), "garden": (-6.5, 7.0, -5.0, 4.2), "space": (-4.5, 4.5, -5.0, 2.4), "sports": (-6.5, 6.5, -5.0, 5.2), "rainy": (-4.5, 4.5, -5.0, 2.6), "bedroom": (-3.7, 3.7, -5.2, 2.6), "picnic": (-6.0, 6.0, -5.0, 4.0), "grandma": (-6.5, 6.5, -5.5, 3.2), "zoo": (-6.5, 6.5, -6.2, 3.5)}
 def clampin(p, setn):
-    O = SETS[setn]["origin"]; b = BOUNDS[setn]
+    O = SETS[setn]["origin"]; b = BOUNDS.get(setn, (-6.0, 6.0, -6.0, 4.0))
     return Vector((min(max(p.x, O.x + b[0]), O.x + b[1]), min(max(p.y, O.y + b[2]), O.y + b[3]), min(max(p.z, 0.25), 2.5)))
 def shot_cam(spec, f0, f1):
     r = _shot_cam(spec, f0, f1)

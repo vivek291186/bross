@@ -4,7 +4,7 @@ import bpy, glob, re, os, json
 KIDS = ["vanu", "aarav", "vihaan", "himank", "buddy"]
 def norm(s): return re.sub(r"[^a-z0-9]", "", re.sub(r"\.\d{3}$", "", s).lower().replace(".fbx", ""))
 bpy.ops.wm.read_factory_settings(use_empty=True)
-BASE = "/mnt/user-data/outputs/ep12/ep12.blend"
+BASE = "/mnt/user-data/outputs/song110/song110.blend"
 with bpy.data.libraries.load(BASE, link=False) as (src, dst):
     dst.objects = [n for n in src.objects if any(n == f"{k}_rig" or n == f"{k}_body" for k in KIDS)]
 for o in dst.objects:
@@ -14,6 +14,7 @@ for o in dst.objects:
 for im in bpy.data.images:
     fn = os.path.basename(im.filepath)
     if os.path.exists(f"/home/claude/lib/tex/{fn}"): im.filepath = f"/home/claude/lib/tex/{fn}"
+for a_ in list(bpy.data.actions): bpy.data.actions.remove(a_)   # base blend's own actions would make later imports get .001 names
 # hips heights
 HH = {k: [b for b in bpy.data.objects[f"{k}_rig"].data.bones if b.name.endswith("Hips")][0].head_local.z for k in KIDS}
 # actions: newest blend wins
