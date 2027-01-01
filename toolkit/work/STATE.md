@@ -16,3 +16,4 @@
 ## Mac: ~/Downloads/.bbf ; fetch1.sh N, unpack1.sh N, camfix.json per song, daemon.sh renders queue.txt
 - restart: cd ~/Downloads/.bbf && pkill -f daemon.sh; pkill -x Blender; sleep 2; nohup caffeinate -dims bash daemon.sh > /dev/null 2>&1 &
 - collect: mkdir -p upNc && (cd songN && tar cf - frames_sd | split -b 30m - ../upNc/frN_) ; stage 4-5 parts per call; cat > uploads/.../frN.tar ; fin.sh
+- 17:25 31 Dec: WORKSPACE RESTORED (see top). 111 (Pajama Party Freeze, freeze set), 112 (Tidy Up Robot, playroom), 113 (Thank You, grandma) BUILT+shipped+unpacked+queued. ALL 60 songs built. Mac .bbf had lost daemon.sh + unpack1.sh (recreated, tex_stock/ added). Toolkit backed up to bross main 9769268. Render still HUNG at 103/1984.
